@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="An animated New Year 2027 greeting page. Type a name, tap the navy envelope with a gold wax seal, and a card rises out in 3D over fireworks and music. A personalized e-card or digital invitation-style greeting.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:dark;--navy:#060d24;--env:#1d3566;--env2:#2b4a86;--gold:#e6bd6a;--deep:#8c6420;--paper:#fbf3df;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--navy);color:var(--paper);font:500 18px "Cormorant Garamond",Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100%;display:grid;place-items:center;perspective:1400px}
+#env{--w:min(90vw,560px,120vh);width:var(--w);height:calc(var(--w)*.52);position:relative;transform-style:preserve-3d;cursor:pointer;border:0;background:none;padding:0;font:inherit;transition:transform 1s,opacity 1s;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+#env>*{position:absolute;inset:0;display:block}
+.back{background:linear-gradient(#a77c34,#6f4f1c);border-radius:8px}
+.flap{height:62%!important;transform-origin:top;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,0,.3,1),z-index 0s .45s;z-index:5}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;background:linear-gradient(var(--env2),var(--env))}
+.flap i+i{transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 0);background:linear-gradient(#c89b4c,#8c6420)}
+.flap svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.letter{inset:8% 7% 6%!important;background:var(--paper);border-radius:4px;z-index:3;transition:transform 1s cubic-bezier(.3,.8,.3,1) .8s}
+.front{z-index:4;pointer-events:none;filter:drop-shadow(0 18px 24px #0009)}
+.seal{inset:auto!important;left:50%;top:60%;width:17%;aspect-ratio:1;translate:245% -25%;z-index:6;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#ffeaa8,#d9a63f 45%,#8a5d14);box-shadow:0 5px 12px #0008,inset 0 0 0 3px #f7d582;display:grid!important;place-items:center;transition:opacity .4s,scale .4s}
+.seal b{width:72%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 3px 7px #0007;display:grid;place-items:center;color:#6b450b;font:700 calc(var(--w)*.08) "Cormorant Garamond",Georgia,serif;text-shadow:0 1px 0 #ffe9a6}
+.open .flap{transform:rotateX(180deg);z-index:2}
+.open .seal{opacity:0;scale:1.5}
+.open .letter{transform:translateY(-58%)}
+.open{animation:none!important}
+.gone{transform:translateY(38vh) scale(.8);opacity:.25;pointer-events:none}
+#card{position:absolute;width:min(90vw,600px);max-height:88%;overflow:auto;text-align:center;padding:clamp(20px,5vw,40px);color:#33240c;background:radial-gradient(#fffaf0,#f3e3bd);border-radius:10px;box-shadow:0 30px 70px #000b,inset 0 0 0 8px var(--paper),inset 0 0 0 10px #b98a39;visibility:hidden;opacity:0;transform:translateY(-12vh) rotateX(55deg) scale(.6);transition:transform 1.3s cubic-bezier(.2,.9,.25,1.1),opacity .6s,visibility 1.3s;z-index:8}
+#card.show{visibility:visible;opacity:1;transform:none}
+h1{font:400 clamp(46px,11vw,78px)/1.15 "Great Vibes",cursive;color:var(--deep)}
+.year{font-size:clamp(34px,8vw,52px);font-weight:700;letter-spacing:.2em;padding-left:.2em;color:var(--deep)}
+#card p{margin:12px auto;max-width:44ch;line-height:1.5}
+#dear{font-size:1.4em;font-weight:700;overflow-wrap:anywhere}
+.ui{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;justify-content:center;z-index:9;padding:0 12px}
+input,.ui button,#card button{font:inherit;border:1px solid var(--gold);border-radius:30px;padding:9px 20px;background:#0b1636;color:var(--paper)}
+/* input{width:min(62vw,260px)} */
+.ui button,#card button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+<button id="env" aria-label="Open the envelope">
+<span class="back"></span>
+<span class="letter"></span>
+<span class="front"><svg viewBox="0 0 560 291" width="100%" height="100%">
+<path d="M0 0L280 175 560 0V283q0 8-8 8H8q-8 0-8-8Z" fill="#1d3566"/>
+<path d="M0 290L230 145M560 290L330 145M0 0L280 175 560 0" stroke="#e6bd6a" stroke-opacity=".55" fill="none"/>
+<g id="burst" stroke="#e6bd6a" stroke-width="2" stroke-linecap="round" fill="none"></g>
+<text x="280" y="262" text-anchor="middle" fill="#e6bd6a" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="30" letter-spacing="3">HAPPY NEW YEAR</text></svg></span>
+<span class="flap"><i></i><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L50 100 100 0" fill="none" stroke="#e6bd6a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></span>
+<!-- <span class="seal"><b>M</b></span> -->
+ <div class="seal"><span>✦</span></div>
+</button>
+<section id="card" aria-live="polite">
+<h1>Happy New Year</h1>
+<div class="year">2027</div>
+<p>Dear Friend,</p>
+<p>May the coming year bring new opportunities, meaningful accomplishments, and greater milestones. Happy New Year!</p>
+<button id="again">Close the card</button>
+</section>
+</main>
+<div class="ui">
+<!-- <input id="name" maxlength="30" placeholder="Type their name" aria-label="Recipient’s name"> -->
+<button id="music" aria-pressed="false">Play music</button>
+</div>
+<script>
+/*const $=id=>document.getElementById(id),env=$('env'),card=$('card'),nameBox=$('name'); */
+const $=id=>document.getElementById(id),env=$('env'),card=$('card');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* gold bursts printed on the envelope */
+let d='';
+for(const [x,y,r] of [[70,140,42],[120,215,24],[495,100,36],[470,195,46]])
+ for(let i=0;i<16;i++){const a=i*Math.PI/8,s=i%2?.7:1;d+=`<path d="M${x+Math.cos(a)*r*.3} ${y+Math.sin(a)*r*.3}L${x+Math.cos(a)*r*s} ${y+Math.sin(a)*r*s}"/>`}
+$('burst').innerHTML=d;
+/* name, kept in the link as #Name */
+/*try{nameBox.value=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ')}catch(e){}
+const greet=()=>$('dear').textContent=`Dear ${nameBox.value.trim()||'friend'},`;
+nameBox.oninput=()=>{greet();const s=nameBox.value.trim().replace(/\s+/g,'-');
+ try{history.replaceState(null,'',/^[A-Za-z0-9-]+$/.test(s)?'#'+s:location.pathname+location.search)}catch(e){}};
+onhashchange=()=>{nameBox.value=location.hash.slice(1).replace(/-/g,' ');greet()};
+greet(); */
+/* music: Auld Lang Syne as a soft music box, synthesised in the browser */
+let ac,timer,playing=false;
+const tune="60,1 65,1.5 64,.5 65,1 69,1 67,1.5 65,.5 67,1 69,1 65,1.5 65,.5 69,1 72,1 74,3 74,1 72,1.5 69,.5 69,1 65,1 67,1.5 65,.5 67,1 69,1 65,1.5 62,.5 62,1 60,1 65,3".split(' ').map(n=>n.split(',').map(Number));
+function play(){
+ let t=ac.currentTime+.1;
+ for(const [m,b] of tune){
+  for(const [mult,vol] of [[1,.12],[2,.035]]){
+   const o=ac.createOscillator(),g=ac.createGain();
+   o.frequency.value=440*2**((m-69)/12)*mult;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+b*.6+.5);
+   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+b*.6+.6);
+  }
+  t+=b*.6;
+ }
+ timer=setTimeout(play,(t-ac.currentTime+1)*1000);
+}
+function music(on){
+ if(on===playing)return;playing=on;clearTimeout(timer);
+ if(ac){ac.close();ac=null}
+ const A=window.AudioContext||window.webkitAudioContext;
+ if(on&&A){ac=new A();play()}
+ $('music').textContent=on?'Pause music':'Play music';$('music').setAttribute('aria-pressed',on);
+}
+$('music').onclick=()=>music(!playing);
+/* open and close */
+let steps=[];
+/*env.onclick=()=>{
+ if(env.classList.contains('open'))return;
+ env.classList.add('open');nameBox.hidden=true;greet();music(true);
+ steps=[setTimeout(()=>{env.classList.add('gone');card.classList.add('show');for(let i=0;i<5;i++)setTimeout(launch,i*250)},calm?50:1900)];
+}; */
+env.onclick=()=>{
+ if(env.classList.contains('open'))return;
+ env.classList.add('open');
+ music(true);
+ steps=[setTimeout(()=>{
+   env.classList.add('gone');
+   card.classList.add('show');
+   for(let i=0;i<5;i++)setTimeout(launch,i*250);
+ },calm?50:1900)];
+};
+
+$('again').onclick=()=>{
+ steps.forEach(clearTimeout);
+ card.classList.remove('show');
+ env.classList.remove('open','gone');
+ env.focus();
+};
+$('again').onclick=()=>{steps.forEach(clearTimeout);card.classList.remove('show');env.classList.remove('open','gone');nameBox.hidden=false;env.focus()};
+/* fireworks */
+const c=$('sky'),x=c.getContext('2d');let W,H,rockets=[],sparks=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+onresize=size;size();
+function launch(){rockets.push({x:W*(.1+Math.random()*.8),y:H,ty:H*(.08+Math.random()*.4)})}
+function burst(r){const hue=[42,42,48,205,345][Math.random()*5|0];
+ for(let i=0;i<70;i++){const a=Math.random()*7,v=Math.random()*4+.5;sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,hue})}}
+function frame(){
+ x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';
+ rockets=rockets.filter(r=>{r.y-=9;x.fillStyle='#ffe3a0';x.fillRect(r.x,r.y,2,8);if(r.y>r.ty)return true;burst(r);return false});
+ sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.04;p.l-=.013;x.fillStyle=`hsla(${p.hue},90%,70%,${p.l})`;x.fillRect(p.x,p.y,2.5,2.5);return p.l>0});
+ requestAnimationFrame(frame);
+}
+if(!calm){frame();launch();setInterval(()=>{if(!document.hidden)launch()},1100)}
+</script>
+</body>
+</html>
